@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embroidery Image Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Embroidery Image Editor</h1>
+            <p class="subtitle">Flatten colors for digital embroidery conversion</p>
+        </header>
+
+        <div class="toolbar">
+            <div class="tool-group">
+                <label>Tools:</label>
+                <button id="lasso-tool" class="tool-btn active" title="Magic Lasso">
+                    <span>🪡</span> Magic Lasso
+                </button>
+                <button id="eyedropper-tool" class="tool-btn" title="Eyedropper">
+                    <span>👁️</span> Eyedropper
+                </button>
+                <button id="fill-tool" class="tool-btn" title="Fill">
+                    <span>🎨</span> Fill
+                </button>
+            </div>
+
+            <div class="tool-group">
+                <label>Lasso Settings:</label>
+                <div class="setting-item">
+                    <label for="tolerance">Tolerance:</label>
+                    <input type="range" id="tolerance" min="0" max="100" value="30">
+                    <span id="tolerance-value">30</span>
+                </div>
+                <div class="setting-item">
+                    <label for="mode">Mode:</label>
+                    <select id="mode">
+                        <option value="add">Add to Selection</option>
+                        <option value="subtract">Subtract from Selection</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <label>Color:</label>
+                <input type="color" id="color-picker" value="#ff0000">
+                <div class="color-display" id="current-color"></div>
+            </div>
+
+            <div class="tool-group">
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <button id="load-image" class="action-btn">Load Image</button>
+                <button id="clear-selection" class="action-btn">Clear Selection</button>
+                <button id="download-image" class="action-btn">Download</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="main-canvas"></canvas>
+            <canvas id="selection-canvas"></canvas>
+            <div class="canvas-overlay" id="canvas-overlay"></div>
+        </div>
+
+        <div class="status-bar">
+            <span id="status">Ready - Load an image to begin</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
