@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magic Lasso Color Fill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Magic Lasso Color Fill</h1>
+          <p>Flatten image colors for embroidery-friendly palettes.</p>
+        </div>
+        <div class="header-actions">
+          <button id="downloadResult" class="ghost" disabled>Download PNG</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="control-panel">
+          <div class="panel-section">
+            <h2>Image source</h2>
+            <div class="dropzone" id="dropzone">
+              <p>Drop an image here or</p>
+              <label class="file-picker">
+                <input type="file" accept="image/*" id="fileInput" />
+                <span>choose a file</span>
+              </label>
+              <small>Large images will be scaled to fit the canvas.</small>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2>Color tools</h2>
+            <div class="color-row">
+              <label for="fillColor">Fill color</label>
+              <input type="color" id="fillColor" value="#f15a24" />
+              <span class="color-value" id="colorValue">#F15A24</span>
+            </div>
+            <div class="color-row">
+              <label for="opacity">Opacity</label>
+              <input type="range" id="opacity" min="10" max="100" value="100" />
+              <span class="color-value" id="opacityValue">100%</span>
+            </div>
+            <div class="tool-buttons">
+              <button id="eyedropper" class="secondary" disabled>Eyedropper</button>
+              <button id="fillSelection" class="primary" disabled>Fill selection</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2>Lasso</h2>
+            <div class="tool-buttons">
+              <button id="startLasso" class="primary" disabled>Start new lasso</button>
+              <button id="closeLasso" class="secondary" disabled>Close lasso</button>
+              <button id="clearLasso" class="ghost" disabled>Clear</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="editMode" />
+              <span>Edit anchors / drag selection</span>
+            </label>
+          </div>
+
+          <div class="panel-section status-panel">
+            <h2>Status</h2>
+            <p id="statusText">Load an image to get started.</p>
+            <ul id="statusBadges" class="status-badges"></ul>
+          </div>
+
+          <details class="panel-section">
+            <summary>Workflow tips</summary>
+            <ul>
+              <li>Click <em>Start new lasso</em> and drag to trace a region.</li>
+              <li>Press <em>Close lasso</em> (or double-click) to finish the shape.</li>
+              <li>Toggle <em>Edit anchors</em> to fine tune anchor positions.</li>
+              <li>Use the eyedropper to match an existing color in the artwork.</li>
+              <li>Fill selections with solid colors to reduce palette complexity.</li>
+            </ul>
+          </details>
+        </section>
+
+        <section class="canvas-panel">
+          <div class="canvas-toolbar">
+            <span id="canvasHint">Drop an image to begin.</span>
+            <div class="canvas-tools">
+              <button id="fitToScreen" class="ghost" disabled>Fit to screen</button>
+              <button id="resetView" class="ghost" disabled>Reset view</button>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="editorCanvas" width="1024" height="640"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
